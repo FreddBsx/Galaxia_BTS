@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#130d20">
+    <meta name="color-scheme" content="dark">
+    <meta name="description" content="Una galaxia interactiva para BTS y ARMY: imágenes de sus videos musicales y canciones oficiales.">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>Galaxia BTS &amp; ARMY</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E💜%3C/text%3E%3C/svg%3E">
+    <link rel="stylesheet" href="style.css">
+    <!-- Bibliotecas locales. Las imágenes y los videos se muestran desde YouTube. -->
+    <script defer src="lib/three.min.js"></script>
+    <script defer src="lib/OrbitControls.js"></script>
+    <script defer src="lib/fuente-gentilis.js"></script>
+    <script defer src="script.js"></script>
+</head>
+<body>
+    <div class="cielo" id="cielo-estrellas"><div class="luna"></div></div>
+    <div id="cargando">
+        <div class="contenido-cargando">
+            <h2>Cargando</h2><span id="puntos-cargando"></span>
+            <div class="texto-progreso" id="texto-progreso">0%</div>
+        </div>
+    </div>
+    <div id="contenedor-escena"></div>
+    <div id="superposicion-ui">
+        <div class="marca-fandom" aria-label="BTS y ARMY">BTS <span>×</span> ARMY</div>
+        <div id="indicador-toque"></div>
+        <div class="zona-inferior">
+            <div class="galeria" aria-label="Opciones de canciones de BTS">
+                <button type="button" class="elemento-galeria" data-indice="0" aria-label="Reproducir Dynamite" aria-pressed="false"><img src="https://i.ytimg.com/vi/gdZLi9oWNZg/maxresdefault.jpg" alt="" loading="lazy"></button>
+                <button type="button" class="elemento-galeria" data-indice="1" aria-label="Reproducir Butter" aria-pressed="false"><img src="https://i.ytimg.com/vi/WMweEpGlu_U/maxresdefault.jpg" alt="" loading="lazy"></button>
+                <button type="button" class="elemento-galeria" data-indice="2" aria-label="Reproducir Boy With Luv" aria-pressed="false"><img src="https://i.ytimg.com/vi/XsX3ATc3FbA/maxresdefault.jpg" alt="" loading="lazy"></button>
+                <button type="button" class="elemento-galeria" data-indice="3" aria-label="Reproducir Spring Day" aria-pressed="false"><img src="https://i.ytimg.com/vi/xEeFrLSkMm8/maxresdefault.jpg" alt="" loading="lazy"></button>
+                <button type="button" class="elemento-galeria" data-indice="4" aria-label="Reproducir Permission to Dance" aria-pressed="false"><img src="https://i.ytimg.com/vi/CuklIb9d3fI/maxresdefault.jpg" alt="" loading="lazy"></button>
+                <button type="button" class="elemento-galeria" data-indice="5" aria-label="Reproducir DNA" aria-pressed="false"><img src="https://i.ytimg.com/vi/MBdVXkSdhwU/maxresdefault.jpg" alt="" loading="lazy"></button>
+                <button type="button" class="elemento-galeria" data-indice="6" aria-label="Reproducir IDOL" aria-pressed="false"><img src="https://i.ytimg.com/vi/pBuZEGYXA6E/maxresdefault.jpg" alt="" loading="lazy"></button>
+                <button type="button" class="elemento-galeria" data-indice="7" aria-label="Reproducir Fake Love" aria-pressed="false"><img src="https://i.ytimg.com/vi/7C2z4GqqS5E/maxresdefault.jpg" alt="" loading="lazy"></button>
+                <button type="button" class="elemento-galeria" data-indice="8" aria-label="Reproducir Life Goes On" aria-pressed="false"><img src="https://i.ytimg.com/vi/-5q5mZbe3V8/maxresdefault.jpg" alt="" loading="lazy"></button>
+            </div>
+        </div>
+    </div>
+    <div id="modal-imagen" class="modal" role="dialog" aria-modal="true" aria-label="Galería y reproductor BTS">
+        <button type="button" class="boton-cerrar" aria-label="Cerrar galería">&times;</button>
+        <div class="contenido-modal media-stage">
+            <img id="imagen-modal" alt="Imagen de BTS" referrerpolicy="strict-origin-when-cross-origin">
+            <iframe id="player-cancion" title="Video musical oficial de BTS" src="about:blank" allow="autoplay; encrypted-media; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen hidden></iframe>
+            <div class="mensaje-modal" id="mensaje-modal">BTS · ARMY</div>
+        </div>
+    </div>
+    <noscript><p style="position:fixed;inset:0;z-index:200;display:grid;place-items:center;background:#000;color:#fff;padding:20px;text-align:center">Activa JavaScript para explorar la galaxia BTS 💜</p></noscript>
+</body>
+</html>
